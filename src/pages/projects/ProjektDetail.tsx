@@ -46,12 +46,23 @@ export function ProjektDetail() {
       <Section>
         <div className="grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            {project.image ? (
-              <img
-                src={project.image}
-                alt=""
-                className="mb-8 w-full max-h-[28rem] rounded-xl object-cover"
-              />
+            {project.image || project.fundingLogo ? (
+              <div className="mb-8 space-y-4">
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt=""
+                    className="w-full max-h-[28rem] rounded-xl object-cover"
+                  />
+                ) : null}
+                {project.fundingLogo ? (
+                  <img
+                    src={project.fundingLogo.url}
+                    alt={project.fundingLogo.alt}
+                    className="h-auto max-w-full"
+                  />
+                ) : null}
+              </div>
             ) : null}
             <RichText blocks={project.body} />
           </div>

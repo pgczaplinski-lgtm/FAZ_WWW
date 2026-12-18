@@ -21,7 +21,7 @@ interface PublicWebsiteContent {
   statute: Statute;
   reports: Report[];
   accessibility: RichBlock[];
-  projects: Project[];
+  projects: (Omit<Project, "fundingLogo"> & { fundingLogo?: unknown })[];
   news: NewsPost[];
   articles: NewsPost[];
   offices: OfficeLocation[];
@@ -44,12 +44,32 @@ function assertShape(data: unknown): asserts data is PublicWebsiteContent {
   if (!ok) throw new Error("PanelORG content has an unexpected shape");
 }
 
+function parseFundingLogo(value: unknown): Project["fundingLogo"] {
+  if (typeof value !== "object" || value === null) return undefined;
+
+  const { url, alt } = value as Record<string, unknown>;
+  if (typeof url !== "string" || typeof alt !== "string" || !alt.trim()) return undefined;
+
+  try {
+    const parsedUrl = new URL(url);
+    if (parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:") {
+      return { url: parsedUrl.href, alt: alt.trim() };
+    }
+  } catch {
+    return undefined;
+  }
+}
+
 function panelContentSource(data: PublicWebsiteContent): ContentSource {
   const posts = [...data.news, ...data.articles].sort(byDateDesc);
   const articles = [...data.articles].sort(byDateDesc);
-  const projects = data.projects.some((project) => project.slug === wsbMeritoProject.slug)
-    ? data.projects
-    : [...data.projects, wsbMeritoProject];
+  const projects: Project[] = data.projects.map(({ fundingLogo, ...project }) => {
+    const logo = parseFundingLogo(fundingLogo);
+    return logo ? { ...project, fundingLogo: logo } : project;
+  });
+  if (!projects.some((project) => project.slug === wsbMeritoProject.slug)) {
+    projects.push(wsbMeritoProject);
+  }
   const orgInfo = { ...localContentSource.getOrgInfo(), offices: data.offices };
   return {
     ...localContentSource,
