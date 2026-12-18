@@ -1,5 +1,71 @@
 import type { Project } from "../types.ts";
 
+export const wsbMeritoProject: Project = {
+  slug: "uniwersytet-wsb-merito-w-gdansku-dostepny-dla-kazdego",
+  title: "Uniwersytet WSB Merito w Gdańsku dostępny dla każdego",
+  status: "active",
+  funder: "FERS",
+  period: "01.09.2024 – 28.02.2027",
+  excerpt:
+    "Projekt zwiększa dostępność edukacji wyższej dla osób ze szczególnymi potrzebami, w tym osób z niepełnosprawnościami.",
+  facts: [
+    { label: "Beneficjent", value: "Uniwersytet WSB Merito w Gdańsku" },
+    { label: "Partner", value: "Fundacja Aktywności Zawodowej" },
+    { label: "Program", value: "Fundusze Europejskie dla Rozwoju Społecznego 2021–2027 (FERS)" },
+    { label: "Numer projektu", value: "FERS.03.01-IP.08-0071/24" },
+    { label: "Wartość projektu", value: "2 061 195,60 zł" },
+    { label: "Przyznane dofinansowanie", value: "1 999 359,60 zł" },
+  ],
+  body: [
+    {
+      type: "paragraph",
+      text: "Projekt jest współfinansowany ze środków Europejskiego Funduszu Społecznego Plus w ramach programu Fundusze Europejskie dla Rozwoju Społecznego 2021–2027 i realizowany pod nadzorem Narodowego Centrum Badań i Rozwoju.",
+    },
+    { type: "heading", text: "Cel projektu" },
+    {
+      type: "paragraph",
+      text: "Celem projektu jest zwiększenie dostępności Uniwersytetu WSB Merito w Gdańsku przez usuwanie barier w dostępie do edukacji wyższej dla osób ze szczególnymi potrzebami, w tym osób z niepełnosprawnościami. Działania obejmują wszystkie obszary funkcjonowania uczelni i są realizowane w ramach ścieżki START we współpracy z Fundacją Aktywności Zawodowej.",
+    },
+    { type: "heading", text: "Grupa docelowa" },
+    {
+      type: "paragraph",
+      text: "Projekt obejmuje pracowników uczelni, którzy bezpośrednio lub pośrednio wspierają osoby ze szczególnymi potrzebami.",
+    },
+    {
+      type: "list",
+      items: [
+        "Pracownicy Uczelnianego Centrum Dostępności – 2 osoby",
+        "Doradca zawodowy uczelni – 1 osoba",
+        "Kadra kierownicza – 40 osób",
+        "Nauczyciele akademiccy – 26 osób",
+        "Pozostali pracownicy uczelni – 65 osób",
+      ],
+    },
+    { type: "heading", text: "Zakres oferowanego wsparcia" },
+    {
+      type: "list",
+      ordered: true,
+      items: [
+        "Struktura organizacyjna – utworzenie Uczelnianego Centrum Dostępności w Gdańsku i Gdyni, opracowanie procedur i wdrożenie usług wspierających.",
+        "Dostępność architektoniczna – strefy ciszy, strefy rodzica, pomieszczenia do zajęć online oraz doposażenie sal dydaktycznych i toalet.",
+        "Dostępność informacyjno-komunikacyjna – wirtualny spacer i standardy komunikacji.",
+        "Dostępność cyfrowa – technologie wspierające i dostosowanie biblioteki.",
+        "Podnoszenie świadomości – szkolenia i konsultacje dla kadry kierowniczej, nauczycieli akademickich oraz pozostałych pracowników uczelni.",
+      ],
+    },
+    { type: "heading", text: "Więcej informacji" },
+    {
+      type: "list",
+      items: [
+        "Opis projektu na portalu Europejskiego Funduszu Społecznego – https://www.efs.pl/oferta/uniwersytet-wsb-merito-w-gdansku-dostepny-dla-kazdego",
+        "Uniwersyteckie Centrum Dostępności – https://www.merito.pl/gdansk/uniwersyteckie-centrum-dostepnosci",
+        "Informacja prasowa o Centrum Dostępności – https://www.centrumprasowe.merito.pl/410055-uniwersyteckie-centrum-dostepnosci",
+        "Lista projektów wybranych do dofinansowania przez NCBR – https://www.gov.pl/attachment/d1e04261-9e9e-43c8-8eb1-73d69b483ed2",
+      ],
+    },
+  ],
+};
+
 export const projects: Project[] = [
   {
     slug: "inspiratorium-zawodowe",
@@ -175,6 +241,7 @@ export const projects: Project[] = [
       },
     ],
   },
+  wsbMeritoProject,
   // ---- Zrealizowane (finished) ----
   {
     slug: "inspiratorium-aktywnosci-zawodowej-plus",

@@ -11,6 +11,7 @@ import type {
   TeamMember,
 } from "../types.ts";
 import { localContentSource } from "../local/index.ts";
+import { wsbMeritoProject } from "../local/projects.ts";
 
 /** Body of GET /api/public/website/content — mirrors `PublicWebsiteContent` in PanelORG `src/websiteContent.ts`. */
 interface PublicWebsiteContent {
@@ -46,13 +47,16 @@ function assertShape(data: unknown): asserts data is PublicWebsiteContent {
 function panelContentSource(data: PublicWebsiteContent): ContentSource {
   const posts = [...data.news, ...data.articles].sort(byDateDesc);
   const articles = [...data.articles].sort(byDateDesc);
+  const projects = data.projects.some((project) => project.slug === wsbMeritoProject.slug)
+    ? data.projects
+    : [...data.projects, wsbMeritoProject];
   const orgInfo = { ...localContentSource.getOrgInfo(), offices: data.offices };
   return {
     ...localContentSource,
     getOrgInfo: () => orgInfo,
     getProjects: (status?: ProjectStatus) =>
-      status ? data.projects.filter((p) => p.status === status) : data.projects,
-    getProject: (slug) => data.projects.find((p) => p.slug === slug),
+      status ? projects.filter((p) => p.status === status) : projects,
+    getProject: (slug) => projects.find((p) => p.slug === slug),
     getNews: () => posts,
     getNewsPost: (slug) => posts.find((n) => n.slug === slug),
     getArticles: () => articles,
