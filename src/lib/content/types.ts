@@ -34,6 +34,7 @@ export interface Project {
   funder?: string;
   period?: string;
   image?: string;
+  fundingLogo?: { url: string; alt: string };
   /** Key/value facts (budget, funding, results) shown in a sidebar. */
   facts: ProjectFact[];
   /** Long-form body of the project page. */
